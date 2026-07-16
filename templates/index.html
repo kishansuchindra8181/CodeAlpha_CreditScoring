@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Credit Scoring Model | CodeAlpha</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="card">
+
+            <div class="header">
+
+                <h1>
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                    Credit Scoring Model
+
+                </h1>
+
+                <p>
+
+                    Predict Customer Creditworthiness using Machine Learning
+
+                </p>
+
+            </div>
+
+            <form action="/predict" method="POST">
+
+                <div class="input-grid">
+
+                    <div class="input-box">
+
+                        <label>Age</label>
+
+                        <input type="number"
+                            name="age"
+                            placeholder="Enter Age"
+                            required>
+
+                    </div>
+
+                    <div class="input-box">
+
+                        <label>Income</label>
+
+                        <input type="number"
+                            name="income"
+                            placeholder="Enter Income"
+                            required>
+
+                    </div>
+
+                    <div class="input-box">
+
+                        <label>Debts</label>
+
+                        <input type="number"
+                            name="debts"
+                            placeholder="Enter Total Debts"
+                            required>
+
+                    </div>
+
+                    <div class="input-box">
+
+                        <label>Payment History</label>
+
+                        <input type="number"
+                            name="payment_history"
+                            placeholder="0 - 100"
+                            required>
+
+                    </div>
+                                        <div class="input-box">
+
+                        <label>Loan Amount</label>
+
+                        <input type="number"
+                            name="loan_amount"
+                            placeholder="Enter Loan Amount"
+                            required>
+
+                    </div>
+
+                    <div class="input-box">
+
+                        <label>Employment Years</label>
+
+                        <input type="number"
+                            name="employment_years"
+                            placeholder="Years of Employment"
+                            required>
+
+                    </div>
+
+                    <div class="input-box">
+
+                        <label>Credit History Years</label>
+
+                        <input type="number"
+                            name="credit_history_years"
+                            placeholder="Credit History"
+                            required>
+
+                    </div>
+
+                    <div class="input-box">
+
+                        <label>Credit Score</label>
+
+                        <input type="number"
+                            name="credit_score"
+                            placeholder="300 - 850"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn">
+
+                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+
+                    Predict Credit Score
+
+                </button>
+
+            </form>
+
+            {% if prediction_text %}
+
+            <div class="result">
+
+                <h2>
+
+                    Prediction Result
+
+                </h2>
+
+                <h1>
+
+                    {{ prediction_text }}
+
+                </h1>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
