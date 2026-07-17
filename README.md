@@ -34,4 +34,4 @@ CodeAlpha_CreditScoring/
 ```
 
 ## Author
-Ansh Pandey
+Kishan Suchindra Pandey
